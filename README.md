@@ -55,6 +55,19 @@
 
 ---
 
+## 🆕 v1.8.7 更新：修复 WorkBuddy 5.13.2 切号与分组恢复
+
+- 修复切号后本地登录态缺少 `account.type`，导致会话初始化报 `providerIdentity.accountType` 错误及错误码 `10000` 的问题。
+- 统一切换、扫码、跨端重建和令牌续期的 UID、JWT 归属及账号类型校验，写后回读，校验失败自动恢复原登录态。
+- 启动时自动回填存量 WorkBuddy 账号类型，并仅在 WorkBuddy 空闲时受控修复当前 `.info`；修复前保留原始文件备份。
+- 恢复旧版迁移遗留的对话分组引用：安全预检确认确有修复项后先生成 SQLite 一致性快照，再严格复用或克隆目标账号分组并回读确认。
+- 会话迁移以及归档导入、导出都会保留分组元数据；遇到歧义或悬挂引用时不猜测，也不写入坏引用。
+- 升级后请完全退出并重新启动青竹 Buddy 与 WorkBuddy，使登录态和分组修复生效。
+
+[下载 v1.8.7](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/tag/v1.8.7)
+
+---
+
 ## 🆕 v1.8.6 更新：修复 WorkBuddy 切号和会话分组
 
 - 适配 WorkBuddy 5.13.2，修复切换后客户端仍显示原账号的问题。
@@ -150,15 +163,15 @@ v1.8.1 换了数据来源：
 
 ## 📦 下载
 
-当前最新版本 **v1.8.5**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
+当前最新版本 **v1.8.7**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
 
 | 平台 | 产物 | 体积 | 说明 |
 |---|---|---|---|
-| **Windows** x64 | `Qingzhu-Buddy-Setup-1.8.5.exe` | ~105 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
-| **macOS** Apple Silicon | `Qingzhu-Buddy-1.8.5-arm64.dmg` | ~123 MB | M 系列芯片 |
-| **macOS** Intel | `Qingzhu-Buddy-1.8.5-x64.dmg` | ~127 MB | Intel 芯片 |
-| **Linux** x64 | `Qingzhu-Buddy-1.8.5.AppImage`<br>`workbuddy-account-manager_1.8.5_amd64.deb`<br>`workbuddy-account-manager-1.8.5.x86_64.rpm` | ~119 / 95 / 85 MB | AppImage 免安装 |
-| **Linux** arm64 | `Qingzhu-Buddy-1.8.5-arm64.AppImage`<br>`workbuddy-account-manager_1.8.5_arm64.deb`<br>`workbuddy-account-manager-1.8.5.aarch64.rpm` | ~121 / 90 / 80 MB | 树莓派 / ARM 服务器 |
+| **Windows** x64 | `Qingzhu-Buddy-Setup-1.8.7.exe` | ~107 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
+| **macOS** Apple Silicon | `Qingzhu-Buddy-1.8.7-arm64.dmg` | ~124 MB | M 系列芯片 |
+| **macOS** Intel | `Qingzhu-Buddy-1.8.7-x64.dmg` | ~128 MB | Intel 芯片 |
+| **Linux** x64 | `Qingzhu-Buddy-1.8.7.AppImage`<br>`workbuddy-account-manager_1.8.7_amd64.deb`<br>`workbuddy-account-manager-1.8.7.x86_64.rpm` | ~121 / 97 / 86 MB | AppImage 免安装 |
+| **Linux** arm64 | `Qingzhu-Buddy-1.8.7-arm64.AppImage`<br>`workbuddy-account-manager_1.8.7_arm64.deb`<br>`workbuddy-account-manager-1.8.7.aarch64.rpm` | ~122 / 92 / 82 MB | 树莓派 / ARM 服务器 |
 
 > [!NOTE]
 > **Windows 提示「未知发布者」** —— 未购买代码签名证书，SmartScreen 会拦一下：点「更多信息 → 仍要运行」即可。
@@ -172,7 +185,7 @@ v1.8.1 换了数据来源：
 > **Linux AppImage 双击没反应** —— 先给可执行权限，并确保装了 FUSE：
 >
 > ```bash
-> chmod +x Qingzhu-Buddy-1.8.5.AppImage && ./Qingzhu-Buddy-1.8.5.AppImage
+> chmod +x Qingzhu-Buddy-1.8.7.AppImage && ./Qingzhu-Buddy-1.8.7.AppImage
 > ```
 >
 > 只有安装 Windows 版需要过一次 UAC（要写 `Program Files`）；**日常运行不需要管理员权限**。
