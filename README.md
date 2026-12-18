@@ -55,6 +55,16 @@
 
 ---
 
+## 🆕 v1.8.6 更新：修复 WorkBuddy 切号和会话分组
+
+- 适配 WorkBuddy 5.13.2，修复切换后客户端仍显示原账号的问题。
+- 迁移 WorkBuddy 会话时保留本地分组，同一分组分批迁移时复用目标账号下的分组。
+
+[下载 v1.8.6](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/tag/v1.8.6)
+
+---
+
+
 ## 🆕 v1.8.5 更新：续期恢复、导入即验、适配新版客户端
 
 平台 12 月调整了登录态接口的网络栈校验，**v1.8.4 及更早版本会出现「所有账号续期失败」**；v1.8.5 把续期 / 扫码这类请求改走直连，并明确区分「平台拒绝网络栈」与「刷新令牌真的失效」，不再误导你去重登一个本来没问题的账号。
@@ -69,7 +79,7 @@
 | **网页端** | 修「导出备份」按钮点击无反应，并讲清网页端自动打卡 / 桌面端手动续签的分工 |
 
 > [!IMPORTANT]
-> **旧版本不会自己修好**：续期链路的修复在这个版本里，请到 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest) 下载 v1.8.5 覆盖安装一次。
+> **旧版本不会自己修好**：续期链路的修复在这个版本里，请到 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest) 下载最新版覆盖安装一次。
 
 ---
 
