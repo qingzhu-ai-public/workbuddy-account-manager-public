@@ -50,10 +50,22 @@
 | 🧩 | **接力 · 一键装 CLI** —— 本机没装 CodeBuddy CLI 时，接力页的徽标就是安装入口，点开弹框即可安装（官方安装器免 Node / npm 两条路），装完自动识别 |
 | ⏯️ | **接力 · 中断即续** —— 任何原因中断后点「继续」即可在原任务上接着跑；也能直接在输出底部的输入框补一句话，让 AI 在原任务上迭代，**不必重开任务**。实时输出显示当前执行账号（可复制），并按每轮积分差值实算消耗 |
 | 🪟 | **会话状态监听 + 悬浮监视** —— 置顶小窗常驻显示 WB / CB 两侧**正在跑**的会话，可切大小模式、跟随深浅主题、一键停用；后台任务不会被误判成已结束 |
+| 🔗 | **跨端凭证同源** —— 同一账号的 WorkBuddy 与 CodeBuddy 共用一套登录态，任一端续期自动同步另一端，不再出现「WB 正常、CB 失效」 |
 | 💾 | **导出 / 导入备份** —— 完整登录态 JSON，换电脑一步搬过去 |
 | 📤 | **对话导出导入（跨电脑迁移）** —— 在「会话管理」面板勾选对话导出成标准 `zip` 包，拷到另一台电脑后导入到任意账号；可选工程路径映射，目标已有同一条对话时覆盖旧副本，导入完成清单立即刷新（详见下方 v1.8.0 专章） |
 | 🔒 | **纯本地** —— 账号与登录态只写在你自己的电脑上，没有云端同步 |
 | 🔔 | **更新检查 + 应用内更新** —— 有新版本时侧栏亮起徽标；可直接在应用内下载安装（弹框选方式、显示进度、随时取消），也可跳转下载页手动装 |
+
+---
+
+## 🆕 v1.10.0 更新：跨端凭证同源，Shared Login
+
+- 新增「跨端凭证同源」：同一个账号的 WorkBuddy 与 CodeBuddy 共用一套登录凭证——由 WorkBuddy 负责续期，续期成功后自动同步到另一端，CodeBuddy 不再单独续期，避免两端同时用同一枚凭证续期互相顶掉。
+- 修复「同一账号 WorkBuddy 正常、CodeBuddy 却失效」的问题：升级后首次启动会自动把同账号两端的登录态对齐到较新的一份，已失效的 CodeBuddy 账号自动恢复（前提是同一账号的 WorkBuddy 仍有更新的登录态）。
+- 同一账号两端共用一把续期锁；某一端确实需要重新登录时，另一端同步标记，不会继续用失效凭证反复请求。
+- 升级到 v1.10.0 后，请完全退出并重新打开青竹 Buddy；启动后几秒内自动完成对齐与修复，无需手动操作。
+
+[下载 v1.10.0](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/tag/v1.10.0)
 
 ---
 
@@ -65,8 +77,6 @@
 - 新增「小浣熊」每日积分领取：默认浏览器完成官方授权添加账号，自动打开官方资源页领取每日积分；也支持单账号手动领取、每日 00:10 后自动领取，支持导出/导入账号登录态。
 - 提示：同一小浣熊账号不要同时在多台设备或页面自动领取/刷新（刷新令牌会互相顶掉登录态）；豆包签到接口幂等，重复执行不会多领。
 - 升级到 v1.9.0 后，请完全退出并重新打开青竹 Buddy；豆包工作页首次使用点「从豆包工作导入账号」或「扫码登录添加账号」，小浣熊页点「＋ 添加账号（浏览器授权）」。
-
-[下载 v1.9.0](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/tag/v1.9.0)
 
 ---
 
@@ -191,15 +201,15 @@ v1.8.1 换了数据来源：
 
 ## 📦 下载
 
-当前最新版本 **v1.9.0**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
+当前最新版本 **v1.10.0**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
 
 | 平台 | 产物 | 体积 | 说明 |
 |---|---|---|---|
-| **Windows** x64 | `Qingzhu-Buddy-Setup-1.9.0.exe` | ~107 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
-| **macOS** Apple Silicon | `Qingzhu-Buddy-1.9.0-arm64.dmg` | ~124 MB | M 系列芯片 |
-| **macOS** Intel | `Qingzhu-Buddy-1.9.0-x64.dmg` | ~128 MB | Intel 芯片 |
-| **Linux** x64 | `Qingzhu-Buddy-1.9.0.AppImage`<br>`workbuddy-account-manager_1.9.0_amd64.deb`<br>`workbuddy-account-manager-1.9.0.x86_64.rpm` | ~121 / 97 / 86 MB | AppImage 免安装 |
-| **Linux** arm64 | `Qingzhu-Buddy-1.9.0-arm64.AppImage`<br>`workbuddy-account-manager_1.9.0_arm64.deb`<br>`workbuddy-account-manager-1.9.0.aarch64.rpm` | ~122 / 92 / 82 MB | 树莓派 / ARM 服务器 |
+| **Windows** x64 | `Qingzhu-Buddy-Setup-1.10.0.exe` | ~107 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
+| **macOS** Apple Silicon | `Qingzhu-Buddy-1.10.0-arm64.dmg` | ~124 MB | M 系列芯片 |
+| **macOS** Intel | `Qingzhu-Buddy-1.10.0-x64.dmg` | ~128 MB | Intel 芯片 |
+| **Linux** x64 | `Qingzhu-Buddy-1.10.0.AppImage`<br>`workbuddy-account-manager_1.10.0_amd64.deb`<br>`workbuddy-account-manager-1.10.0.x86_64.rpm` | ~121 / 97 / 86 MB | AppImage 免安装 |
+| **Linux** arm64 | `Qingzhu-Buddy-1.10.0-arm64.AppImage`<br>`workbuddy-account-manager_1.10.0_arm64.deb`<br>`workbuddy-account-manager-1.10.0.aarch64.rpm` | ~122 / 92 / 82 MB | 树莓派 / ARM 服务器 |
 
 > [!NOTE]
 > **Windows 提示「未知发布者」** —— 未购买代码签名证书，SmartScreen 会拦一下：点「更多信息 → 仍要运行」即可。
@@ -213,7 +223,7 @@ v1.8.1 换了数据来源：
 > **Linux AppImage 双击没反应** —— 先给可执行权限，并确保装了 FUSE：
 >
 > ```bash
-> chmod +x Qingzhu-Buddy-1.9.0.AppImage && ./Qingzhu-Buddy-1.9.0.AppImage
+> chmod +x Qingzhu-Buddy-1.10.0.AppImage && ./Qingzhu-Buddy-1.10.0.AppImage
 > ```
 >
 > 只有安装 Windows 版需要过一次 UAC（要写 `Program Files`）；**日常运行不需要管理员权限**。
