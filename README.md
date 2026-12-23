@@ -41,6 +41,8 @@
 | 📈 | **自动刷新积分** —— 按设定频率刷新全部账号的积分 / 权益包 / 连签 / 到期时间（纯查询，不会顺带签到） |
 | 🧭 | **自动旅行挣积分** —— 每 15 分钟自动派出 / 到点领取，每账号每天 1 次，并留下每日积分流水账本 |
 | 🌱 | **自动成长中心** —— 任务自动接单 / 自动领奖、能量自动开 Buddy 盲盒（写请求每账号每日上限 **20 次**） |
+| 🫘 | **豆包工作每日签到** —— 从本机豆包工作客户端导入账号或抖音 App 扫码登录添加，自动在官方活动页签到（每日 +200 额度，周一翻倍），支持导出/导入登录态 |
+| 🦝 | **小浣熊每日积分** —— 默认浏览器授权添加账号，自动打开官方页面领取每日积分（需要时自动辨别验证码），支持导出/导入登录态 |
 | 🛡️ | **不可逆的只查不做** —— 连登兑换 / 盲盒抽奖 / 补登卡只查状态并提示，**绝不代为发出** |
 | 🔍 | **可用性检测** —— 查积分时附带发 hi 心跳，正常回复即判定可用；也支持手动批量实查 |
 | 🔀 | **一键切换登录态** —— 切换前自动备份原登录态、支持回滚；CodeBuddy 走 Electron safeStorage 解密，切完自动重启 |
@@ -52,6 +54,19 @@
 | 📤 | **对话导出导入（跨电脑迁移）** —— 在「会话管理」面板勾选对话导出成标准 `zip` 包，拷到另一台电脑后导入到任意账号；可选工程路径映射，目标已有同一条对话时覆盖旧副本，导入完成清单立即刷新（详见下方 v1.8.0 专章） |
 | 🔒 | **纯本地** —— 账号与登录态只写在你自己的电脑上，没有云端同步 |
 | 🔔 | **更新检查 + 应用内更新** —— 有新版本时侧栏亮起徽标；可直接在应用内下载安装（弹框选方式、显示进度、随时取消），也可跳转下载页手动装 |
+
+---
+
+## 🆕 v1.9.0 更新：新增豆包工作每日签到与小浣熊每日积分
+
+- 新增「豆包工作」每日签到：从本机豆包工作客户端导入账号（只读取登录态，不改客户端），自动在后台打开官方活动页点「立即签到」，每日 +200 额度（周一翻倍）；默认每天 08:30 自动执行，失败每 3 小时重试、最多 3 轮/天，登录态失效会标记并提示重新导入。
+- 「豆包工作」支持扫码登录添加账号：不用装豆包工作客户端，点「扫码登录添加账号」后用手机抖音 App 扫码确认，自动保存登录态并加入账号列表。
+- 「豆包工作」支持导出/导入账号登录态（复制导入码或保存 JSON 文件 / 粘贴导入码或选择文件），换机备份或导入到托管页面自动签到。
+- 新增「小浣熊」每日积分领取：默认浏览器完成官方授权添加账号，自动打开官方资源页领取每日积分；也支持单账号手动领取、每日 00:10 后自动领取，支持导出/导入账号登录态。
+- 提示：同一小浣熊账号不要同时在多台设备或页面自动领取/刷新（刷新令牌会互相顶掉登录态）；豆包签到接口幂等，重复执行不会多领。
+- 升级到 v1.9.0 后，请完全退出并重新打开青竹 Buddy；豆包工作页首次使用点「从豆包工作导入账号」或「扫码登录添加账号」，小浣熊页点「＋ 添加账号（浏览器授权）」。
+
+[下载 v1.9.0](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/tag/v1.9.0)
 
 ---
 
@@ -176,15 +191,15 @@ v1.8.1 换了数据来源：
 
 ## 📦 下载
 
-当前最新版本 **v1.8.9**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
+当前最新版本 **v1.9.0**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
 
 | 平台 | 产物 | 体积 | 说明 |
 |---|---|---|---|
-| **Windows** x64 | `Qingzhu-Buddy-Setup-1.8.9.exe` | ~107 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
-| **macOS** Apple Silicon | `Qingzhu-Buddy-1.8.9-arm64.dmg` | ~124 MB | M 系列芯片 |
-| **macOS** Intel | `Qingzhu-Buddy-1.8.9-x64.dmg` | ~128 MB | Intel 芯片 |
-| **Linux** x64 | `Qingzhu-Buddy-1.8.9.AppImage`<br>`workbuddy-account-manager_1.8.9_amd64.deb`<br>`workbuddy-account-manager-1.8.9.x86_64.rpm` | ~121 / 97 / 86 MB | AppImage 免安装 |
-| **Linux** arm64 | `Qingzhu-Buddy-1.8.9-arm64.AppImage`<br>`workbuddy-account-manager_1.8.9_arm64.deb`<br>`workbuddy-account-manager-1.8.9.aarch64.rpm` | ~122 / 92 / 82 MB | 树莓派 / ARM 服务器 |
+| **Windows** x64 | `Qingzhu-Buddy-Setup-1.9.0.exe` | ~107 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
+| **macOS** Apple Silicon | `Qingzhu-Buddy-1.9.0-arm64.dmg` | ~124 MB | M 系列芯片 |
+| **macOS** Intel | `Qingzhu-Buddy-1.9.0-x64.dmg` | ~128 MB | Intel 芯片 |
+| **Linux** x64 | `Qingzhu-Buddy-1.9.0.AppImage`<br>`workbuddy-account-manager_1.9.0_amd64.deb`<br>`workbuddy-account-manager-1.9.0.x86_64.rpm` | ~121 / 97 / 86 MB | AppImage 免安装 |
+| **Linux** arm64 | `Qingzhu-Buddy-1.9.0-arm64.AppImage`<br>`workbuddy-account-manager_1.9.0_arm64.deb`<br>`workbuddy-account-manager-1.9.0.aarch64.rpm` | ~122 / 92 / 82 MB | 树莓派 / ARM 服务器 |
 
 > [!NOTE]
 > **Windows 提示「未知发布者」** —— 未购买代码签名证书，SmartScreen 会拦一下：点「更多信息 → 仍要运行」即可。
@@ -198,7 +213,7 @@ v1.8.1 换了数据来源：
 > **Linux AppImage 双击没反应** —— 先给可执行权限，并确保装了 FUSE：
 >
 > ```bash
-> chmod +x Qingzhu-Buddy-1.8.9.AppImage && ./Qingzhu-Buddy-1.8.9.AppImage
+> chmod +x Qingzhu-Buddy-1.9.0.AppImage && ./Qingzhu-Buddy-1.9.0.AppImage
 > ```
 >
 > 只有安装 Windows 版需要过一次 UAC（要写 `Program Files`）；**日常运行不需要管理员权限**。
