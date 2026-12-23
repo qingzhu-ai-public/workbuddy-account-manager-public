@@ -58,6 +58,17 @@
 
 ---
 
+## 🆕 v1.10.1 更新：修复应用内下载
+
+- 修复「应用内下载」提示「没有找到适用于当前系统的安装包」的问题：GitHub API 被限流或不可用时，改为从发行页静态资产列表补齐安装包信息（不占 API 配额），应用内下载仍可直接使用；打开弹框和开始下载时也会自动重试补齐。
+- 修复 Linux x64 选不到 AppImage 安装包的问题。
+- 同时包含 v1.10.0 的「跨端凭证同源」：同一账号的 WorkBuddy 与 CodeBuddy 共用一套登录凭证（WorkBuddy 续期并自动同步另一端，升级后已失效的 CodeBuddy 账号自动恢复）。
+- 若当前应用内下载仍提示找不到安装包，请先用弹框里的「浏览器下载」安装 v1.10.1 一次（修复包含在本版本中），之后再检查更新即可正常应用内下载。
+
+[下载 v1.10.1](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/tag/v1.10.1)
+
+---
+
 ## 🆕 v1.10.0 更新：跨端凭证同源，Shared Login
 
 - 新增「跨端凭证同源」：同一个账号的 WorkBuddy 与 CodeBuddy 共用一套登录凭证——由 WorkBuddy 负责续期，续期成功后自动同步到另一端，CodeBuddy 不再单独续期，避免两端同时用同一枚凭证续期互相顶掉。
@@ -201,15 +212,15 @@ v1.8.1 换了数据来源：
 
 ## 📦 下载
 
-当前最新版本 **v1.10.0**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
+当前最新版本 **v1.10.1**。全部安装包都在 [Releases 页](https://github.com/qingzhu-ai-public/workbuddy-account-manager-public/releases/latest)，按平台挑一个即可：
 
 | 平台 | 产物 | 体积 | 说明 |
 |---|---|---|---|
-| **Windows** x64 | `Qingzhu-Buddy-Setup-1.10.0.exe` | ~107 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
-| **macOS** Apple Silicon | `Qingzhu-Buddy-1.10.0-arm64.dmg` | ~124 MB | M 系列芯片 |
-| **macOS** Intel | `Qingzhu-Buddy-1.10.0-x64.dmg` | ~128 MB | Intel 芯片 |
-| **Linux** x64 | `Qingzhu-Buddy-1.10.0.AppImage`<br>`workbuddy-account-manager_1.10.0_amd64.deb`<br>`workbuddy-account-manager-1.10.0.x86_64.rpm` | ~121 / 97 / 86 MB | AppImage 免安装 |
-| **Linux** arm64 | `Qingzhu-Buddy-1.10.0-arm64.AppImage`<br>`workbuddy-account-manager_1.10.0_arm64.deb`<br>`workbuddy-account-manager-1.10.0.aarch64.rpm` | ~122 / 92 / 82 MB | 树莓派 / ARM 服务器 |
+| **Windows** x64 | `Qingzhu-Buddy-Setup-1.10.1.exe` | ~107 MB | NSIS 安装向导，自动创建桌面与开始菜单快捷方式 |
+| **macOS** Apple Silicon | `Qingzhu-Buddy-1.10.1-arm64.dmg` | ~125 MB | M 系列芯片 |
+| **macOS** Intel | `Qingzhu-Buddy-1.10.1-x64.dmg` | ~128 MB | Intel 芯片 |
+| **Linux** x64 | `Qingzhu-Buddy-1.10.1.AppImage`<br>`workbuddy-account-manager_1.10.1_amd64.deb`<br>`workbuddy-account-manager-1.10.1.x86_64.rpm` | ~121 / 97 / 86 MB | AppImage 免安装 |
+| **Linux** arm64 | `Qingzhu-Buddy-1.10.1-arm64.AppImage`<br>`workbuddy-account-manager_1.10.1_arm64.deb`<br>`workbuddy-account-manager-1.10.1.aarch64.rpm` | ~122 / 92 / 82 MB | 树莓派 / ARM 服务器 |
 
 > [!NOTE]
 > **Windows 提示「未知发布者」** —— 未购买代码签名证书，SmartScreen 会拦一下：点「更多信息 → 仍要运行」即可。
@@ -223,7 +234,7 @@ v1.8.1 换了数据来源：
 > **Linux AppImage 双击没反应** —— 先给可执行权限，并确保装了 FUSE：
 >
 > ```bash
-> chmod +x Qingzhu-Buddy-1.10.0.AppImage && ./Qingzhu-Buddy-1.10.0.AppImage
+> chmod +x Qingzhu-Buddy-1.10.1.AppImage && ./Qingzhu-Buddy-1.10.1.AppImage
 > ```
 >
 > 只有安装 Windows 版需要过一次 UAC（要写 `Program Files`）；**日常运行不需要管理员权限**。
